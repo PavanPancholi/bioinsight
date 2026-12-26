@@ -4,8 +4,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .coverage
-data/
-runs/
+/data/
+/runs/
 *.db
 .env
 .DS_Store
