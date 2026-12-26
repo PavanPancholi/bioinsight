@@ -1,0 +1,30 @@
+{
+  "task": "LUAD vs LUSC",
+  "positive_class": "LUSC",
+  "chosen_model_title": "Logistic regression (L1)",
+  "training": {
+    "cohort": "TCGA",
+    "samples": 1017,
+    "LUAD": 516,
+    "LUSC": 501
+  },
+  "external": {
+    "cohort": "Uppsala (SRP074349 / GSE81089)",
+    "samples": 175,
+    "LUAD": 108,
+    "LUSC": 67
+  },
+  "library_versions": {
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2"
+  },
+  "external_metrics": {
+    "roc_auc": 0.9862,
+    "average_precision": 0.9768,
+    "balanced_accuracy": 0.9609,
+    "accuracy": 0.9657,
+    "precision": 0.9692,
+    "recall": 0.9403,
+    "f1": 0.9545
+  }
+}

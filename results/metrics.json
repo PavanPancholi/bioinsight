@@ -1,0 +1,285 @@
+{
+  "task": "LUAD vs LUSC",
+  "positive_class": "LUSC",
+  "chosen_model": "logistic_l1",
+  "chosen_model_title": "Logistic regression (L1)",
+  "selection_rule": "simplest model within one standard error of the best CV ROC-AUC",
+  "training": {
+    "cohort": "TCGA",
+    "samples": 1017,
+    "LUAD": 516,
+    "LUSC": 501
+  },
+  "external": {
+    "cohort": "Uppsala (SRP074349 / GSE81089)",
+    "samples": 175,
+    "LUAD": 108,
+    "LUSC": 67
+  },
+  "settings": {
+    "normalisation": "log_cpm",
+    "n_genes": 2000,
+    "min_mean": 1.0,
+    "seed": 42,
+    "outer_folds": 5,
+    "inner_folds": 3
+  },
+  "library_versions": {
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2"
+  },
+  "models": [
+    {
+      "name": "majority",
+      "title": "Majority class",
+      "is_baseline": true,
+      "cross_validation": {
+        "roc_auc": 0.5,
+        "average_precision": 0.4926,
+        "balanced_accuracy": 0.5,
+        "accuracy": 0.5074,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cross_validation_sd": {
+        "roc_auc": 0.0,
+        "average_precision": 0.0017,
+        "balanced_accuracy": 0.0,
+        "accuracy": 0.0017,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "external": {
+        "roc_auc": 0.5,
+        "average_precision": 0.3829,
+        "balanced_accuracy": 0.5,
+        "accuracy": 0.6171,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "external_roc_auc_95ci": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "markers",
+      "title": "Known marker genes only",
+      "is_baseline": true,
+      "cross_validation": {
+        "roc_auc": 0.9789,
+        "average_precision": 0.9806,
+        "balanced_accuracy": 0.9348,
+        "accuracy": 0.9351,
+        "precision": 0.9526,
+        "recall": 0.9142,
+        "f1": 0.9328
+      },
+      "cross_validation_sd": {
+        "roc_auc": 0.0059,
+        "average_precision": 0.0025,
+        "balanced_accuracy": 0.0055,
+        "accuracy": 0.0054,
+        "precision": 0.0164,
+        "recall": 0.0178,
+        "f1": 0.0058
+      },
+      "external": {
+        "roc_auc": 0.9798,
+        "average_precision": 0.9728,
+        "balanced_accuracy": 0.973,
+        "accuracy": 0.9771,
+        "precision": 0.9846,
+        "recall": 0.9552,
+        "f1": 0.9697
+      },
+      "external_roc_auc_95ci": [
+        0.9543,
+        0.9994
+      ]
+    },
+    {
+      "name": "logistic_l1",
+      "title": "Logistic regression (L1)",
+      "is_baseline": false,
+      "cross_validation": {
+        "roc_auc": 0.9912,
+        "average_precision": 0.991,
+        "balanced_accuracy": 0.9585,
+        "accuracy": 0.9587,
+        "precision": 0.9718,
+        "recall": 0.9442,
+        "f1": 0.9574
+      },
+      "cross_validation_sd": {
+        "roc_auc": 0.003,
+        "average_precision": 0.0037,
+        "balanced_accuracy": 0.009,
+        "accuracy": 0.0089,
+        "precision": 0.0196,
+        "recall": 0.0258,
+        "f1": 0.0095
+      },
+      "external": {
+        "roc_auc": 0.9862,
+        "average_precision": 0.9768,
+        "balanced_accuracy": 0.9609,
+        "accuracy": 0.9657,
+        "precision": 0.9692,
+        "recall": 0.9403,
+        "f1": 0.9545
+      },
+      "external_roc_auc_95ci": [
+        0.9695,
+        0.9999
+      ]
+    },
+    {
+      "name": "logistic_l2",
+      "title": "Logistic regression (L2)",
+      "is_baseline": false,
+      "cross_validation": {
+        "roc_auc": 0.9867,
+        "average_precision": 0.9864,
+        "balanced_accuracy": 0.9536,
+        "accuracy": 0.9538,
+        "precision": 0.9658,
+        "recall": 0.9402,
+        "f1": 0.9525
+      },
+      "cross_validation_sd": {
+        "roc_auc": 0.0058,
+        "average_precision": 0.009,
+        "balanced_accuracy": 0.0056,
+        "accuracy": 0.0057,
+        "precision": 0.0217,
+        "recall": 0.0185,
+        "f1": 0.0055
+      },
+      "external": {
+        "roc_auc": 0.9885,
+        "average_precision": 0.9811,
+        "balanced_accuracy": 0.9804,
+        "accuracy": 0.9829,
+        "precision": 0.9848,
+        "recall": 0.9701,
+        "f1": 0.9774
+      },
+      "external_roc_auc_95ci": [
+        0.9732,
+        1.0
+      ]
+    },
+    {
+      "name": "random_forest",
+      "title": "Random forest",
+      "is_baseline": false,
+      "cross_validation": {
+        "roc_auc": 0.9857,
+        "average_precision": 0.9874,
+        "balanced_accuracy": 0.9535,
+        "accuracy": 0.9538,
+        "precision": 0.9713,
+        "recall": 0.9342,
+        "f1": 0.9522
+      },
+      "cross_validation_sd": {
+        "roc_auc": 0.0039,
+        "average_precision": 0.003,
+        "balanced_accuracy": 0.0056,
+        "accuracy": 0.0057,
+        "precision": 0.0177,
+        "recall": 0.015,
+        "f1": 0.0057
+      },
+      "external": {
+        "roc_auc": 0.9863,
+        "average_precision": 0.9825,
+        "balanced_accuracy": 0.9804,
+        "accuracy": 0.9829,
+        "precision": 0.9848,
+        "recall": 0.9701,
+        "f1": 0.9774
+      },
+      "external_roc_auc_95ci": [
+        0.9649,
+        1.0
+      ]
+    },
+    {
+      "name": "boosting",
+      "title": "Gradient boosting",
+      "is_baseline": false,
+      "cross_validation": {
+        "roc_auc": 0.992,
+        "average_precision": 0.9922,
+        "balanced_accuracy": 0.9644,
+        "accuracy": 0.9646,
+        "precision": 0.9758,
+        "recall": 0.9521,
+        "f1": 0.9636
+      },
+      "cross_validation_sd": {
+        "roc_auc": 0.0033,
+        "average_precision": 0.0031,
+        "balanced_accuracy": 0.0065,
+        "accuracy": 0.0064,
+        "precision": 0.013,
+        "recall": 0.0215,
+        "f1": 0.0069
+      },
+      "external": {
+        "roc_auc": 0.9887,
+        "average_precision": 0.9847,
+        "balanced_accuracy": 0.9804,
+        "accuracy": 0.9829,
+        "precision": 0.9848,
+        "recall": 0.9701,
+        "f1": 0.9774
+      },
+      "external_roc_auc_95ci": [
+        0.9724,
+        1.0
+      ]
+    },
+    {
+      "name": "mlp",
+      "title": "Neural network (PyTorch)",
+      "is_baseline": false,
+      "cross_validation": {
+        "roc_auc": 0.9865,
+        "average_precision": 0.9862,
+        "balanced_accuracy": 0.9467,
+        "accuracy": 0.9469,
+        "precision": 0.9615,
+        "recall": 0.9302,
+        "f1": 0.9452
+      },
+      "cross_validation_sd": {
+        "roc_auc": 0.0056,
+        "average_precision": 0.0083,
+        "balanced_accuracy": 0.0073,
+        "accuracy": 0.0073,
+        "precision": 0.0202,
+        "recall": 0.027,
+        "f1": 0.008
+      },
+      "external": {
+        "roc_auc": 0.9855,
+        "average_precision": 0.9671,
+        "balanced_accuracy": 0.9804,
+        "accuracy": 0.9829,
+        "precision": 0.9848,
+        "recall": 0.9701,
+        "f1": 0.9774
+      },
+      "external_roc_auc_95ci": [
+        0.9654,
+        1.0
+      ]
+    }
+  ]
+}
