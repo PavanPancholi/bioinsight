@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.13"]
+        python-version: ["3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -30,11 +30,11 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: docker compose up --build --detach --wait db api
       - name: Analyse the example dataset through the running API and PostgreSQL
         run: |
-          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://localhost:8000/health
+          curl --fail http://localhost:8000/health
           curl --fail -F expression=@examples/mouse_diet_expression.csv.gz \
             -F labels=@examples/mouse_diet_labels.csv -F with_models=false \
             http://localhost:8000/analyses

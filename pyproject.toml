@@ -7,7 +7,7 @@ name = "bioinsight"
 version = "0.1.0"
 description = "Gene expression analysis and machine learning, from raw matrix to externally validated model"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
     "numpy>=2.0",

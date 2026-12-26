@@ -52,7 +52,7 @@ docker compose up --build
 - Dashboard: http://localhost:8501
 - API documentation: http://localhost:8000/docs
 
-With Python 3.11 or newer:
+With Python 3.12 or newer:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
