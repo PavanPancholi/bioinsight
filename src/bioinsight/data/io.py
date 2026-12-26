@@ -101,15 +101,17 @@ def read_soft(path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     Returns the cleaned matrix and a table with the diet and week of each sample.
     """
     metadata: dict[str, dict] = {}
+    header_lines = 0
     with open(path, encoding="utf-8", errors="replace") as handle:
-        for line_number, line in enumerate(handle):
+        for line in handle:
+            header_lines += 1
             if match := SAMPLE_LINE.match(line):
                 metadata[match[1]] = {"diet": match[2], "week": int(match[3])}
             if line.startswith("!dataset_table_begin"):
                 break
         else:
             raise DataError("No expression table found in this SOFT file.")
-    table = pd.read_csv(path, sep="\t", skiprows=line_number + 1, comment="!", low_memory=False)
+    table = pd.read_csv(path, sep="\t", skiprows=header_lines, comment="!", low_memory=False)
     samples = [column for column in table.columns if column in metadata]
     matrix = clean_expression(table.set_index("IDENTIFIER")[samples])
     return matrix, pd.DataFrame.from_dict(metadata, orient="index").loc[matrix.index]
