@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bioinsight
+      # A local development default. Set POSTGRES_PASSWORD in .env for anything else.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bioinsight}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bioinsight"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: .
+    image: bioinsight
+    environment:
+      BIOINSIGHT_DATABASE_URL: postgresql+psycopg://bioinsight:${POSTGRES_PASSWORD:-bioinsight}@db:5432/bioinsight
+    # Published on this machine only. The API has no login.
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  dashboard:
+    image: bioinsight
+    command: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.headless=true"]
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
